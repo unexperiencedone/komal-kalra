@@ -9,6 +9,7 @@ import { Field, Input, Textarea, Select } from '@/components/ui/field';
 import { Button } from '@/components/ui/button';
 import { InlineAlert } from '@/components/ui/states';
 import type { Service } from '@/types/database';
+import { trackMeta } from '@/lib/analytics/meta-pixel';
 
 /**
  * Contact / lead capture.
@@ -48,6 +49,8 @@ export function ContactForm({ services = [] }: { services?: Service[] }) {
         setState('error');
         return;
       }
+      // Only after the server accepted it, so Meta never counts a failed send.
+      trackMeta('Lead');
       reset();
       setState('sent');
     } catch {
