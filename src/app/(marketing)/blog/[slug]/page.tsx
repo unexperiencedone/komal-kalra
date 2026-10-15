@@ -72,6 +72,7 @@ export async function generateMetadata(props: {
       modifiedTime: post.updatedAt ?? post.publishedAt,
       authors: [post.author.name],
       images: [{ url: hero.src, alt: hero.alt }],
+      siteName: 'Astro Komal Kalra',
     },
   };
 }

@@ -49,8 +49,8 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://www.astrokomalkalra
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: `${BRAND.fullName} — Expert Astrology, Coaching & Healing`,
-    template: `%s — ${BRAND.fullName}`,
+    default: 'Astro Komal Kalra | Vedic Astrologer & Tarot',
+    template: `%s — Astro Komal Kalra`,
   },
   description:
     'Transform your life with expert guidance from Astrologer Komal Kalra. Book private, one-to-one online sessions for in-depth Vedic astrology readings, Kundli Milan, compassionate life coaching, and spiritual healing.',
@@ -64,15 +64,15 @@ export const metadata: Metadata = {
     locale: 'en_IN',
     url: siteUrl,
     siteName: 'Astro Komal Kalra',
-    title: `${BRAND.fullName} — Expert Astrology, Coaching & Healing`,
+    title: 'Astro Komal Kalra | Vedic Astrologer & Tarot',
     description:
       'Unlock your true potential with Astrologer Komal Kalra. Explore personalized Vedic astrology insights, Kundli Milan, and transformative life coaching. Book a private, one-to-one online consultation today.',
     // Fallback for any page that doesn't set its own openGraph.images.
-    images: [{ url: '/images/logo.png', width: 1024, height: 1024, alt: BRAND.fullName }],
+    images: [{ url: '/images/logo.png', width: 1024, height: 1024, alt: 'Astro Komal Kalra' }],
   },
   twitter: {
     card: 'summary_large_image',
-    title: `${BRAND.fullName} — Expert Astrology, Coaching & Healing`,
+    title: 'Astro Komal Kalra | Vedic Astrologer & Tarot',
     description: 'Transform your life with personalized Vedic astrology insights, Kundli Milan, life coaching, and spiritual healing by Astrologer Komal Kalra.',
     images: ['/images/logo.png'],
   },

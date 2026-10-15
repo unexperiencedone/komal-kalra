@@ -60,6 +60,7 @@ export async function generateMetadata(props: { params: Promise<{ slug: string }
       title: service.seo_title ?? service.title,
       description: service.seo_description ?? service.tagline ?? undefined,
       url: `/services/${service.slug}`,
+      siteName: 'Astro Komal Kalra',
     },
   };
 }

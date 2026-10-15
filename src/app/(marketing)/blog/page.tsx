@@ -33,10 +33,11 @@ export const metadata: Metadata = {
     'Plain explanations of the terms people are most often frightened by — Sade Sati, Mangal Dosha — and what to expect from a consultation. Written by the astrologers who take the sessions.',
   alternates: { canonical: '/blog' },
   openGraph: {
-    title: `Astrology Blog | ${BRAND.name}`,
+    title: 'Astrology Blog | Astro Komal Kalra',
     description:
       'Plain explanations of the terms people are most often frightened by, written by the astrologers who take the sessions.',
     url: '/blog',
+    siteName: 'Astro Komal Kalra',
   },
 };
 

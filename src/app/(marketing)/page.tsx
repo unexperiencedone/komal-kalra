@@ -28,10 +28,18 @@ import { getLatestVideos } from '@/lib/content/youtube';
 
 export const metadata: Metadata = {
   title: {
-    absolute: `${BRAND.fullName} — Expert Astrology, Coaching & Healing`,
+    absolute: 'Astro Komal Kalra | Vedic Astrologer & Tarot',
   },
   description:
     'Transform your life with expert guidance from Astrologer Komal Kalra. Book private, one-to-one online sessions for in-depth Vedic astrology readings, Kundli Milan, compassionate life coaching, and spiritual healing.',
+  openGraph: {
+    title: 'Astro Komal Kalra | Vedic Astrologer & Tarot',
+    description:
+      'Transform your life with expert guidance from Astrologer Komal Kalra. Book private, one-to-one online sessions for in-depth Vedic astrology readings, Kundli Milan, compassionate life coaching, and spiritual healing.',
+    url: 'https://www.astrokomalkalra.com/',
+    siteName: 'Astro Komal Kalra',
+    images: [{ url: '/images/logo.png', width: 1024, height: 1024, alt: 'Astro Komal Kalra' }],
+  },
   alternates: { canonical: '/' },
 };
 
@@ -84,23 +92,18 @@ export default async function HomePage() {
 
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.astrokomalkalra.com';
 
-  const jsonLd = {
+  // Google WebSite Schema for Site Name recognition (homepage only)
+  const websiteSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: 'Astro Komal Kalra',
+    alternateName: ['AstroKomalKalra', 'Astro Komal'],
+    url: 'https://www.astrokomalkalra.com/',
+  };
+
+  const businessSchema = {
     '@context': 'https://schema.org',
     '@graph': [
-      {
-        '@type': 'WebSite',
-        '@id': `${siteUrl}/#website`,
-        url: siteUrl,
-        name: 'Astro Komal Kalra',
-        alternateName: [
-          'Astrologer Komal Kalra',
-          'Komal Kalra',
-          'astrokomalkalra.com',
-        ],
-        publisher: {
-          '@id': `${siteUrl}/#business`,
-        },
-      },
       {
         '@type': 'Person',
         '@id': `${siteUrl}/#person`,
@@ -157,7 +160,20 @@ export default async function HomePage() {
 
   return (
     <div className="overflow-x-hidden">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      {/* WebSite Structured Data for Google Site Name recognition */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(websiteSchema).replace(/</g, '\\u003c'),
+        }}
+      />
+      {/* Knowledge Graph: ProfessionalService & Person */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(businessSchema).replace(/</g, '\\u003c'),
+        }}
+      />
 
 
       {/* ========================= HERO — cinematic ========================= */}
@@ -196,15 +212,18 @@ export default async function HomePage() {
           <div className="relative flex flex-col justify-center md:col-span-7 lg:col-span-6">
             <Reveal>
               <div className="relative z-10 inline-flex items-center rounded-sm bg-white/20 px-3 py-1 text-xs font-semibold uppercase tracking-widest text-white backdrop-blur-sm">
-                Trusted Guidance
+                Vedic Astrologer &amp; Tarot
               </div>
             </Reveal>
 
             <Reveal delay={100}>
-              <h1 className="relative z-10 mt-6 font-[family-name:var(--font-display)] text-5xl leading-tight text-white md:text-7xl">
-                Clarity for the
-                <br />
-                Curated Life
+              <h1 className="relative z-10 mt-6 font-[family-name:var(--font-display)] leading-tight text-white">
+                <span className="block text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-semibold">
+                  Astro Komal Kalra
+                </span>
+                <span className="mt-3 block font-[family-name:var(--font-display)] text-2xl font-normal italic text-[var(--color-cream)] sm:text-3xl md:text-5xl">
+                  Clarity for the Curated Life
+                </span>
               </h1>
             </Reveal>
 

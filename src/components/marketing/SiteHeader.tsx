@@ -133,11 +133,12 @@ export function SiteHeader() {
           */}
           <Link
             href="/"
+            aria-label="Astro Komal Kalra — Home"
             className="flex min-w-0 items-center gap-2 font-[family-name:var(--font-display)] uppercase text-[var(--color-cream)] md:absolute md:left-1/2 md:-translate-x-1/2"
           >
             <Image
               src="/images/favicon_new.png"
-              alt=""
+              alt="Astro Komal Kalra"
               width={40}
               height={40}
               className="size-8 shrink-0 object-contain sm:size-10"
