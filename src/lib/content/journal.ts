@@ -142,6 +142,234 @@ export type JournalPost = {
  *  Posts
  * ------------------------------------------------------------------------- */
 
+/**
+ * The topical post.
+ *
+ * The other three are evergreen. This one exists because the nodes changed
+ * sign on 5 December 2026, and for the following weeks "Rahu Ketu transit
+ * 2026" and its per-sign variants are among the most searched astrology
+ * phrases in India — almost all of it answered with twelve paragraphs of
+ * alarm and a puja at the bottom. Same job as the Sade Sati post: take the
+ * frightening version and calmly take it apart. Dates are Lahiri, mean node,
+ * and the post says so, because the true-node calendars disagree by ten days
+ * and a reader comparing sites deserves to know why.
+ */
+const RAHU_KETU_2026: JournalPost = {
+  slug: 'rahu-ketu-transit-capricorn-cancer-2026',
+  title: 'Rahu moves into Capricorn, Ketu into Cancer: a calm guide to the 2026–28 nodal shift',
+  seoTitle: 'Rahu Ketu Transit 2026: Capricorn–Cancer Effects for Every Moon Sign',
+  shortTitle: 'Rahu–Ketu transit 2026',
+  description:
+    'Rahu entered Capricorn and Ketu entered Cancer on 5 December 2026, for roughly eighteen months. What the shift actually is, why calendars give different dates, what it touches for each Moon sign, and what it does not mean.',
+  standfirst:
+    'The shadow planets changed signs this week, and the predictions arrived within the hour. Here is what the transit is, what it is not, and how to read it for your own chart without being frightened by it.',
+  author: KOMAL,
+  publishedAt: '2026-12-06',
+  image: 'panchangAlmanac',
+  tags: ['Transits', 'Rahu & Ketu'],
+  sections: [
+    {
+      id: 'what-happened',
+      heading: 'What actually changed on 5 December',
+      blocks: [
+        {
+          kind: 'p',
+          text: 'Rahu and Ketu are not planets in the physical sense. They are the two points where the Moon’s path crosses the Sun’s path across the sky — the north and south lunar nodes — and because eclipses can only happen when the Sun and Moon are near those points, Vedic astrology has always treated them as among the most consequential factors in a chart. They are always exactly opposite each other, they always move backwards through the zodiac, and they spend about eighteen months in each pair of signs.',
+        },
+        {
+          kind: 'p',
+          text: 'Since May 2025 the pair had been on the Aquarius–Leo axis. On the evening of 5 December 2026, by the standard Lahiri calculation, Rahu moved back into Capricorn and Ketu into Cancer. They will stay on this axis until around June 2028, when Rahu moves on to Sagittarius and Ketu to Gemini.',
+        },
+        {
+          kind: 'callout',
+          title: 'Why your calendar may show a different date',
+          text: 'Some panchangs show 25 November, some 5 December, a few 6 or 7 December. Nobody has made a mistake. Calendars using the mean node — a smoothed average position, the more common convention — give 5 December. Calendars using the true node, which wobbles back and forth, show the crossing about ten days earlier. Different ayanamsas shift it again by a day or two. For an eighteen-month transit, a ten-day disagreement about where it starts changes nothing of practical importance.',
+        },
+      ],
+    },
+    {
+      id: 'the-axis',
+      heading: 'What the Capricorn–Cancer axis is about',
+      blocks: [
+        {
+          kind: 'p',
+          text: 'The simplest way to understand the nodes is as a pair of opposites pulling on one line. Rahu is appetite — the part of life we reach towards, want more of, and are sometimes unwise about. Ketu is release — the part of life we already know well, are a little detached from, and are being asked to loosen our grip on. Wherever the axis falls, one end tends to feel urgent and the other tends to feel strangely flat.',
+        },
+        {
+          kind: 'list',
+          items: [
+            'Rahu in Capricorn puts the appetite into Saturn’s sign: work, status, institutions, long-term structures, the public record of what you have built. There is an old dictum — “Shanivat Rahu”, Rahu behaves like Saturn — and many astrologers consider Capricorn one of Rahu’s more workable placements for exactly that reason. The ambition it brings tends to be practical rather than reckless.',
+            'Ketu in Cancer puts the release into the Moon’s own sign: home, mother, emotional security, the familiar and the domestic. Ketu here can feel like a quiet withdrawal from the comfortable — a house that no longer feels like home, a family role you have outgrown, a need for more solitude than usual.',
+            'Together the axis asks the oldest question there is: how much of your private life are you willing to spend on your public one, and the other way round. Neither end is the “bad” end. The difficulty, when there is one, is in over-feeding one side and neglecting the other.',
+          ],
+        },
+      ],
+    },
+    {
+      id: 'by-moon-sign',
+      heading: 'Where it falls for your Moon sign',
+      blocks: [
+        {
+          kind: 'p',
+          text: 'Transits in Vedic astrology are read from your Moon sign — your Rashi — not from the Sun sign in a newspaper column. Below is the house Rahu and Ketu now occupy counted from each Moon sign, and the area of life that house describes. Treat it as a map of where the emphasis sits, not a forecast of what will happen there.',
+        },
+        {
+          kind: 'list',
+          items: [
+            'Aries Moon — Rahu in the 10th, Ketu in the 4th. Career and public standing pull hard; home asks for less than you think. Classically one of the stronger placements for professional growth.',
+            'Taurus Moon — Rahu in the 9th, Ketu in the 3rd. Interest in study, travel, teachers and belief; a lighter touch with siblings and short-term plans.',
+            'Gemini Moon — Rahu in the 8th, Ketu in the 2nd. A period for research, shared finances and the less visible parts of life. Be orderly with money and careful with words, and nothing here needs to be dramatic.',
+            'Cancer Moon — Rahu in the 7th, Ketu on your Moon. Partnerships take up more of your attention, and you may feel more inward or emotionally private than usual. Rest is part of the work this year.',
+            'Leo Moon — Rahu in the 6th, Ketu in the 12th. Traditionally a favourable position: the capacity to handle competition, health routines and workload rises. Ketu in the 12th favours retreat, sleep and reflection.',
+            'Virgo Moon — Rahu in the 5th, Ketu in the 11th. Creativity, children, romance and speculation draw energy. Ketu in the 11th is classically supportive for gains, though networks may thin out to the ones that matter.',
+            'Libra Moon — Rahu in the 4th, Ketu in the 10th. Home, property and family life become the focus; you may feel less attached to titles and recognition. A good stretch for putting domestic foundations in order.',
+            'Scorpio Moon — Rahu in the 3rd, Ketu in the 9th. Rahu in the 3rd is one of its best transit positions: courage, initiative, writing, communication. Questions of faith or a teacher may be quietly reconsidered.',
+            'Sagittarius Moon — Rahu in the 2nd, Ketu in the 8th. Earnings, family and speech are where the energy goes. Watch what you promise and what you spend; Ketu in the 8th often turns interest towards research or inner work.',
+            'Capricorn Moon — Rahu on your Moon, Ketu in the 7th. The most personal of the twelve: a stronger drive to redefine yourself, and partners who may feel more distant or need more space. Clarity about what you actually want matters more than speed.',
+            'Aquarius Moon — Rahu in the 12th, Ketu in the 6th. Rahu has just left your Moon, which many people feel as relief. Expenses, travel and foreign connections are emphasised; Ketu in the 6th is classically good for overcoming obstacles.',
+            'Pisces Moon — Rahu in the 11th, Ketu in the 5th. Rahu in the 11th is traditionally its single best transit position: gains, networks, ambitions realised. Ketu in the 5th asks for patience around children and creative projects.',
+          ],
+        },
+        {
+          kind: 'tool',
+          slug: 'moon-sign',
+          label: 'Not sure of your Moon sign?',
+          text: 'Enter your birth details and find your Rashi — the sign every line above is counted from. An approximate birth time is usually enough.',
+        },
+        {
+          kind: 'p',
+          text: 'Read this against your ascendant as well, if you know it: the houses counted from the Lagna describe where the transit lands in the concrete circumstances of your life, and the two readings together are far more informative than either alone.',
+        },
+      ],
+    },
+    {
+      id: 'what-it-is-not',
+      heading: 'What this transit is not',
+      blocks: [
+        {
+          kind: 'p',
+          text: 'Every nodal shift brings a wave of predictions built to frighten, and this one has been no exception. A few things worth saying plainly.',
+        },
+        {
+          kind: 'list',
+          items: [
+            'It is not a bad period for anybody by default. For several Moon signs — Leo, Scorpio, Pisces among them — the new positions are classically among the most supportive the nodes can occupy.',
+            'It does not create Kaal Sarp Dosha in anyone’s chart. That is a question about your birth chart, which was fixed the moment you were born, and a transit cannot add one or remove one.',
+            'It is not a reason to postpone a marriage, a move, a job change or a purchase. Timing is read from the whole chart and the running dasha, never from one transit — and especially not from a transit that lasts eighteen months.',
+            'The eclipses that fall along this axis over the next year and a half are astronomical events, not threats. Traditional observances around them are a matter of family practice; they are not a reason for alarm.',
+            'It is not made better or worse by anything you buy.',
+          ],
+        },
+        {
+          kind: 'callout',
+          title: 'If you take one thing from this page',
+          text: 'A transit of the nodes describes where your attention is likely to be pulled for eighteen months. It does not decide what happens when it gets there. That part is still yours.',
+        },
+        {
+          kind: 'tool',
+          slug: 'kaal-sarp',
+          label: 'Check Kaal Sarp for your birth chart',
+          text: 'If someone has used this transit to tell you that you “have Kaal Sarp”, check your natal chart directly — it is either there at birth or it is not.',
+        },
+      ],
+    },
+    {
+      id: 'who-feels-it',
+      heading: 'Who will notice it most',
+      blocks: [
+        {
+          kind: 'p',
+          text: 'Not everyone will feel this transit strongly, and it is worth knowing in advance whether you are likely to. The people who usually do are:',
+        },
+        {
+          kind: 'list',
+          items: [
+            'Anyone running a Rahu or Ketu mahadasha or antardasha. When the period you are running belongs to the nodes, their transit becomes far louder. This is the single biggest factor, and it is the one a sign-by-sign article cannot see.',
+            'Anyone whose natal Moon, Sun or ascendant sits in Capricorn or Cancer, particularly within a few degrees of where the nodes are currently passing.',
+            'Anyone with natal Rahu or Ketu in Capricorn or Cancer — a nodal return or reversal, which tends to reopen the themes of whatever happened around the same point eighteen or nine years ago.',
+            'Capricorn and Cancer Moon signs generally, since the axis sits directly across them.',
+          ],
+        },
+        {
+          kind: 'p',
+          text: 'If none of these apply to you, the honest expectation is that this transit will be background — real, but quiet.',
+        },
+        {
+          kind: 'tool',
+          slug: 'free-kundli',
+          label: 'See your natal Rahu and Ketu',
+          text: 'Your free kundli shows where the nodes sat at your birth and which dasha you are running — the two things that decide how loudly this transit speaks to you.',
+        },
+      ],
+    },
+    {
+      id: 'what-helps',
+      heading: 'What actually helps',
+      blocks: [
+        {
+          kind: 'p',
+          text: 'The classical guidance for the nodes, like the guidance for Saturn, is mostly about conduct. Rahu amplifies whatever it touches, so the work is in choosing carefully what you feed; Ketu loosens, so the work is in letting go without abandoning.',
+        },
+        {
+          kind: 'list',
+          items: [
+            'Pursue the ambition, and check the means. Rahu in Capricorn rewards real, structured effort and punishes short cuts — an opportunity that looks too fast probably is.',
+            'Keep the home end of life tended deliberately. With Ketu in Cancer, the risk is not crisis but neglect: calls not made, a parent not visited, rest skipped because work felt more urgent.',
+            'Notice the restlessness rather than obeying it. Both nodes are associated with the feeling that something must change immediately. Most of the time it is information, not an instruction.',
+            'Keep a steady spiritual or reflective practice, of whatever kind is already yours. Ketu is the significator of moksha, and a quiet daily practice is the oldest remedy associated with it.',
+            'Be careful with speculation, sudden investments and anything that relies on secrecy. These are Rahu’s territory in every sign.',
+          ],
+        },
+        {
+          kind: 'p',
+          text: 'As ever, nothing on that list is for sale. This practice does not sell gemstones, yantras, pujas or protective items, and takes no commission from anyone who does. If a Rahu–Ketu remedy has been quoted to you with a price before anyone has looked at your chart, you were not given a reading.',
+        },
+      ],
+    },
+    {
+      id: 'when-to-consult',
+      heading: 'When a consultation is worth it',
+      blocks: [
+        {
+          kind: 'p',
+          text: 'You do not need a consultation to know which house the nodes are in from your Moon — the list above and the calculators do that. A reading earns its place when the question is specific: whether you are running a node dasha and what that means for the next eighteen months, whether a decision you are weighing sits better before or after an eclipse window, or what the rest of your chart says about the area of life this axis is pressing on.',
+        },
+        {
+          kind: 'p',
+          text: 'And if this week’s predictions have frightened you, bring them. Being told exactly what a claim rests on — and often that it rests on very little — is a perfectly good reason to book.',
+        },
+      ],
+    },
+  ],
+  faq: [
+    {
+      question: 'When did Rahu enter Capricorn in 2026?',
+      answer:
+        'By the standard Lahiri calculation using the mean node, Rahu entered Capricorn and Ketu entered Cancer on the evening of 5 December 2026. Calendars using the true node show the change around 25 November. The nodes stay on the Capricorn–Cancer axis until around June 2028.',
+    },
+    {
+      question: 'Is Rahu in Capricorn good or bad?',
+      answer:
+        'Neither by default. Capricorn is Saturn’s sign, and the classical dictum that Rahu behaves like Saturn means many astrologers consider it one of Rahu’s more workable placements, favouring practical, structured ambition. How it affects you depends on which house it falls in from your Moon sign and ascendant, and on the planetary period you are running.',
+    },
+    {
+      question: 'Which Moon signs benefit from the 2026 Rahu–Ketu transit?',
+      answer:
+        'Classically, Rahu is strongest in transit in the 3rd, 6th and 11th houses from the Moon, which this time means Scorpio, Leo and Pisces Moon signs. Ketu in the 11th favours Virgo, and Ketu in the 6th favours Aquarius. These are general tendencies; the running dasha matters more than the sign.',
+    },
+    {
+      question: 'Does the Rahu–Ketu transit cause Kaal Sarp Dosha?',
+      answer:
+        'No. Kaal Sarp Dosha is a feature of the birth chart, which is fixed at birth. A transit cannot create or remove it. If you have been told otherwise, check your natal chart directly with the free Kaal Sarp calculator.',
+    },
+    {
+      question: 'What are the remedies for Rahu and Ketu transit?',
+      answer:
+        'The classical remedies are largely behavioural: pursuing ambitions through honest and structured means, avoiding speculation and secrecy, tending to home and family deliberately, and keeping a steady reflective or spiritual practice. This practice does not sell gemstones, yantras or pujas, and takes no commission from anyone who does.',
+    },
+  ],
+};
+
 const SADE_SATI: JournalPost = {
   slug: 'sade-sati-explained',
   title: 'Sade Sati: what Saturn’s seven and a half years actually ask of you',
@@ -668,6 +896,7 @@ const FIRST_CONSULTATION: JournalPost = {
  * silently override it the first time a post is backdated on purpose.
  */
 export const JOURNAL_POSTS: JournalPost[] = [
+  RAHU_KETU_2026,
   SADE_SATI,
   MANGAL_DOSHA,
   FIRST_CONSULTATION,
