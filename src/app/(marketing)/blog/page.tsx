@@ -6,7 +6,8 @@ import { Reveal } from '@/components/common/Reveal';
 import { Band } from '@/components/marketing/Band';
 import { Button } from '@/components/ui/button';
 import { img } from '@/lib/content/imagery';
-import { JOURNAL_POSTS, readingMinutes } from '@/lib/content/journal';
+import { JOURNAL_POSTS, isNewPost, readingMinutes } from '@/lib/content/journal';
+import { NewBadge } from '@/components/marketing/NewBadge';
 import { BRAND } from '@/lib/config';
 
 /**
@@ -132,6 +133,7 @@ export default function BlogIndexPage() {
 
               <div className="md:col-span-7">
                 <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+                  {isNewPost(lead) && <NewBadge />}
                   <span className="label-caps text-[var(--color-saffron-deep)]">
                     {lead.tags[0]}
                   </span>
@@ -177,6 +179,7 @@ export default function BlogIndexPage() {
                   className="group relative flex h-full flex-col border border-[var(--color-hairline)] bg-[var(--color-card-cream)] p-6 transition-colors duration-300 hover:bg-[var(--color-cream)] md:p-8"
                 >
                   <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+                    {isNewPost(post) && <NewBadge />}
                     <span className="label-caps text-[var(--color-saffron-deep)]">
                       {post.tags[0]}
                     </span>

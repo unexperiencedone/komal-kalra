@@ -25,6 +25,8 @@ import { BeejMantras } from '@/components/marketing/BeejMantras';
 import { LatestVideos } from '@/components/marketing/LatestVideos';
 import { InstagramPosts } from '@/components/marketing/InstagramPosts';
 import { getLatestVideos } from '@/lib/content/youtube';
+import { LatestJournal } from '@/components/marketing/LatestJournal';
+import { JOURNAL_POSTS, isNewPost } from '@/lib/content/journal';
 
 export const metadata: Metadata = {
   title: {
@@ -243,6 +245,25 @@ export default async function HomePage() {
                 </Button>
               </div>
             </Reveal>
+
+            {/* Announces the newest blog post while it is still "new" —
+                the full feature is the maroon band below the services. */}
+            {JOURNAL_POSTS[0] && isNewPost(JOURNAL_POSTS[0]) && (
+              <Reveal delay={400}>
+                <Link
+                  href={`/blog/${JOURNAL_POSTS[0].slug}`}
+                  className="group relative z-10 mt-8 inline-flex max-w-full items-center gap-3 rounded-sm border border-white/30 bg-white/10 py-2 pl-2 pr-4 text-sm text-white backdrop-blur-sm transition-colors hover:bg-white/20"
+                >
+                  <span className="label-caps rounded-sm bg-[var(--color-saffron-lift)] px-2 py-0.5 text-[var(--color-body-warm)]">
+                    New
+                  </span>
+                  <span className="truncate">
+                    On the blog: {JOURNAL_POSTS[0].shortTitle}
+                  </span>
+                  <span aria-hidden className="transition-transform group-hover:translate-x-1">&rarr;</span>
+                </Link>
+              </Reveal>
+            )}
           </div>
           <Reveal delay={160} className="md:col-span-5 lg:col-span-6">
             <div className="relative mx-auto w-full max-w-md">
@@ -378,6 +399,11 @@ export default async function HomePage() {
           <ServiceGrid services={services} compactDesktop />
         </div>
       </section>
+
+      {/* ======================= LATEST FROM THE BLOG ====================== */}
+      {/* Maroon: sits between the sand services band and the cream
+          Differentiators band. See LatestJournal.tsx. */}
+      <LatestJournal />
 
       {/* ===================== DIFFERENTIATORS (Pitch Band) ==================== */}
       <Differentiators />

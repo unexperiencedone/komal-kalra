@@ -133,6 +133,13 @@ export type JournalPost = {
   image: ImageKey;
   /** Shown as a category chip on the index. One or two, not five. */
   tags: string[];
+  /**
+   * The search phrases the post is written to answer. Published as the
+   * keywords meta tag and in the BlogPosting schema. Optional: the evergreen
+   * posts rank on their titles; topical posts need the dated variants spelled
+   * out because that is how people search for them.
+   */
+  keywords?: string[];
   sections: JournalSection[];
   /** Rendered as an accordion, and published as FAQPage structured data. */
   faq: FaqItem[];
@@ -167,6 +174,16 @@ const RAHU_KETU_2026: JournalPost = {
   publishedAt: '2026-12-06',
   image: 'panchangAlmanac',
   tags: ['Transits', 'Rahu & Ketu'],
+  keywords: [
+    'Rahu Ketu transit 2026',
+    'Rahu in Capricorn 2026',
+    'Ketu in Cancer 2026',
+    'Rahu transit December 2026',
+    'Rahu Ketu gochar 2026',
+    'Rahu Ketu transit effects on Moon signs',
+    'Rahu Ketu transit 2026 to 2028',
+    'Rahu Ketu remedies',
+  ],
   sections: [
     {
       id: 'what-happened',
@@ -916,6 +933,22 @@ export function getPostBySlug(slug: string): JournalPost | undefined {
  */
 export function relatedPosts(slug: string, limit = 2): JournalPost[] {
   return JOURNAL_POSTS.filter((post) => post.slug !== slug).slice(0, limit);
+}
+
+/**
+ * How long a post carries the "New" badge, in days from publishedAt.
+ *
+ * Derived from the date rather than a hand-set flag, for the same reason
+ * reading time is: a boolean someone has to remember to switch off stays on
+ * forever. The pages are prerendered, so the badge is evaluated at build time
+ * and drops off at the first deploy after the window closes.
+ */
+export const NEW_POST_DAYS = 30;
+
+export function isNewPost(post: JournalPost, now: Date = new Date()): boolean {
+  const published = new Date(`${post.publishedAt}T00:00:00Z`).getTime();
+  const age = now.getTime() - published;
+  return age >= 0 && age < NEW_POST_DAYS * 24 * 60 * 60 * 1000;
 }
 
 /**

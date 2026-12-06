@@ -9,12 +9,8 @@ import { Button } from '@/components/ui/button';
 import { FaqAccordion } from '@/components/marketing/FaqAccordion';
 import { JournalBody } from '@/components/marketing/JournalBody';
 import { img } from '@/lib/content/imagery';
-import {
-  JOURNAL_POSTS,
-  getPostBySlug,
-  readingMinutes,
-  relatedPosts,
-} from '@/lib/content/journal';
+import { getPostBySlug, isNewPost, JOURNAL_POSTS, readingMinutes, relatedPosts } from '@/lib/content/journal';
+import { NewBadge } from '@/components/marketing/NewBadge';
 import { BRAND } from '@/lib/config';
 
 /**
@@ -61,6 +57,7 @@ export async function generateMetadata(props: {
   return {
     title: post.seoTitle ?? post.title,
     description: post.description,
+    keywords: post.keywords,
     alternates: { canonical: `/blog/${post.slug}` },
     authors: [{ name: post.author.name }],
     openGraph: {
@@ -73,6 +70,13 @@ export async function generateMetadata(props: {
       authors: [post.author.name],
       images: [{ url: hero.src, alt: hero.alt }],
       siteName: 'Astro Komal Kalra',
+      tags: post.tags,
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: post.seoTitle ?? post.title,
+      description: post.description,
+      images: [{ url: hero.src, alt: hero.alt }],
     },
   };
 }
@@ -114,6 +118,8 @@ export default async function BlogPostPage(props: { params: Promise<{ slug: stri
       },
       publisher: { '@type': 'Person', name: BRAND.fullName, url: base },
       mainEntityOfPage: { '@type': 'WebPage', '@id': url },
+      articleSection: post.tags[0],
+      ...(post.keywords ? { keywords: post.keywords.join(', ') } : {}),
       inLanguage: 'en-IN',
     },
     {
@@ -154,6 +160,7 @@ export default async function BlogPostPage(props: { params: Promise<{ slug: stri
           <Reveal>
             <div className="max-w-3xl">
               <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+                {isNewPost(post) && <NewBadge />}
                 {post.tags.map((tag) => (
                   <span key={tag} className="label-caps text-[var(--color-saffron-deep)]">
                     {tag}
